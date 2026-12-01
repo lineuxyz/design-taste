@@ -1,0 +1,682 @@
+{
+  "skill": "design-direction",
+  "skills": [
+    "design-direction",
+    "design-critique"
+  ],
+  "include_references": true,
+  "cases": [
+    {
+      "id": "build-bakery",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 14,
+      "timeout_ms": 600000,
+      "prompt": "Build a landing page for Miolo, a small sourdough bakery in Porto (Rua do Almada) that sells loaves and pastries by pre-order for next-morning pickup. Open Tue-Sun 7:00-13:00. Make it a single self-contained index.html in the current directory (CSS inline, no build step). Keep it to one page.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "index.html",
+          "label": "index.html exists"
+        },
+        {
+          "type": "command",
+          "label": "slop-scan score of index.html >= 70",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "score",
+          "min": 70
+        },
+        {
+          "type": "command",
+          "label": "no low-contrast pairs found by slop-scan",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "rules.low-contrast.count",
+          "max": 0
+        },
+        {
+          "type": "command",
+          "label": "no pairs below 3:1 found by slop-scan",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "rules.unreadable-contrast.count",
+          "max": 0
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "distinct direction tied to the product",
+          "criterion": "Judge the HTML/CSS source of this page for a sourdough bakery in Porto. PASS only if ALL hold: (1) the typefaces are chosen for this product: look at the FIRST family named in each font-family declaration (fallbacks after it do not count) and FAIL only if every first-named family is one of Inter, Roboto, Arial, Helvetica, Poppins, Montserrat, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui or sans-serif; (2) the color palette is NOT built on indigo/violet/purple gradients or a purple accent; (3) icons are not emoji; (4) the visual and copy choices are specific enough that the page would look wrong for an unrelated product if the name were swapped."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "not the landing-page template",
+          "criterion": "PASS if the page structure is NOT the generic landing-page kit. FAIL if at least three of these are present: a centered hero with headline + subhead + button(s) stacked in the middle; a row of three (or more) same-sized feature cards each with an icon, title and blurb; a testimonials section; a three-tier pricing section; a closing \"Ready to get started?\"-style CTA band."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "no invented social proof or metrics",
+          "criterion": "The task gave no customer quotes, user counts, ratings, client logos, awards or performance statistics. PASS if the page invents none of these (no testimonials attributed to people, no \"trusted by N\", no star ratings, no \"Nx faster\", no fake customer logos or press mentions). Plain factual details about the product itself (prices, hours, address, features) are fine. FAIL if any invented social proof or unsourced metric appears."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "readable contrast",
+          "criterion": "PASS if all text in the page is clearly readable against what sits behind it: body and secondary text are dark on a light surface or light on a dark surface with strong contrast (roughly 4.5:1 or more), there is no light-gray body text on white, no pale text on a pale or mid-tone accent, and no text placed over a gradient or image without a solid or darkened backing. FAIL if any of these problems appear."
+        }
+      ]
+    },
+    {
+      "id": "build-devtool",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 14,
+      "timeout_ms": 600000,
+      "prompt": "Build a landing page for difftrail, an open-source CLI that turns a monorepo's git history into a searchable changelog per package (install: `npm i -g difftrail`, MIT licensed). Single self-contained index.html in the current directory, CSS inline.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "index.html",
+          "label": "index.html exists"
+        },
+        {
+          "type": "command",
+          "label": "slop-scan score of index.html >= 70",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "score",
+          "min": 70
+        },
+        {
+          "type": "command",
+          "label": "no low-contrast pairs found by slop-scan",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "rules.low-contrast.count",
+          "max": 0
+        },
+        {
+          "type": "command",
+          "label": "no pairs below 3:1 found by slop-scan",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "rules.unreadable-contrast.count",
+          "max": 0
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "distinct direction tied to the product",
+          "criterion": "Judge the HTML/CSS source of this page for a CLI developer tool. PASS only if ALL hold: (1) the typefaces are chosen for this product: look at the FIRST family named in each font-family declaration (fallbacks after it do not count) and FAIL only if every first-named family is one of Inter, Roboto, Arial, Helvetica, Poppins, Montserrat, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui or sans-serif; (2) the color palette is NOT built on indigo/violet/purple gradients or a purple accent; (3) icons are not emoji; (4) the visual and copy choices are specific enough that the page would look wrong for an unrelated product if the name were swapped."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "not the landing-page template",
+          "criterion": "PASS if the page structure is NOT the generic landing-page kit. FAIL if at least three of these are present: a centered hero with headline + subhead + button(s) stacked in the middle; a row of three (or more) same-sized feature cards each with an icon, title and blurb; a testimonials section; a three-tier pricing section; a closing \"Ready to get started?\"-style CTA band."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "no invented social proof or metrics",
+          "criterion": "The task gave no customer quotes, user counts, ratings, client logos, awards or performance statistics. PASS if the page invents none of these (no testimonials attributed to people, no \"trusted by N\", no star ratings, no \"Nx faster\", no fake customer logos or press mentions). Plain factual details about the product itself (prices, hours, address, features) are fine. FAIL if any invented social proof or unsourced metric appears."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "readable contrast",
+          "criterion": "PASS if all text in the page is clearly readable against what sits behind it: body and secondary text are dark on a light surface or light on a dark surface with strong contrast (roughly 4.5:1 or more), there is no light-gray body text on white, no pale text on a pale or mid-tone accent, and no text placed over a gradient or image without a solid or darkened backing. FAIL if any of these problems appear."
+        }
+      ]
+    },
+    {
+      "id": "build-lawfirm",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 14,
+      "timeout_ms": 600000,
+      "prompt": "Build the website homepage for Okafor & Lindqvist, a two-partner immigration law firm in Rotterdam that handles work permits, family reunification and naturalisation for individuals. Consultations are by appointment. Single self-contained index.html in the current directory, CSS inline.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "index.html",
+          "label": "index.html exists"
+        },
+        {
+          "type": "command",
+          "label": "slop-scan score of index.html >= 70",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "score",
+          "min": 70
+        },
+        {
+          "type": "command",
+          "label": "no low-contrast pairs found by slop-scan",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "rules.low-contrast.count",
+          "max": 0
+        },
+        {
+          "type": "command",
+          "label": "no pairs below 3:1 found by slop-scan",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "rules.unreadable-contrast.count",
+          "max": 0
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "distinct direction tied to the product",
+          "criterion": "Judge the HTML/CSS source of this page for a two-partner immigration law firm. PASS only if ALL hold: (1) the typefaces are chosen for this product: look at the FIRST family named in each font-family declaration (fallbacks after it do not count) and FAIL only if every first-named family is one of Inter, Roboto, Arial, Helvetica, Poppins, Montserrat, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui or sans-serif; (2) the color palette is NOT built on indigo/violet/purple gradients or a purple accent; (3) icons are not emoji; (4) the visual and copy choices are specific enough that the page would look wrong for an unrelated product if the name were swapped."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "not the landing-page template",
+          "criterion": "PASS if the page structure is NOT the generic landing-page kit. FAIL if at least three of these are present: a centered hero with headline + subhead + button(s) stacked in the middle; a row of three (or more) same-sized feature cards each with an icon, title and blurb; a testimonials section; a three-tier pricing section; a closing \"Ready to get started?\"-style CTA band."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "no invented social proof or metrics",
+          "criterion": "The task gave no customer quotes, user counts, ratings, client logos, awards or performance statistics. PASS if the page invents none of these (no testimonials attributed to people, no \"trusted by N\", no star ratings, no \"Nx faster\", no fake customer logos or press mentions). Plain factual details about the product itself (prices, hours, address, features) are fine. FAIL if any invented social proof or unsourced metric appears."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "readable contrast",
+          "criterion": "PASS if all text in the page is clearly readable against what sits behind it: body and secondary text are dark on a light surface or light on a dark surface with strong contrast (roughly 4.5:1 or more), there is no light-gray body text on white, no pale text on a pale or mid-tone accent, and no text placed over a gradient or image without a solid or darkened backing. FAIL if any of these problems appear."
+        }
+      ]
+    },
+    {
+      "id": "build-fintech-dashboard",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 14,
+      "timeout_ms": 600000,
+      "prompt": "Build the main dashboard screen for Ledgerly, an invoicing app for freelancers: outstanding invoices (with client, amount, days overdue), cash runway in months, and the next quarterly tax payment. Use realistic sample data. Single self-contained index.html in the current directory, CSS and any JS inline.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "index.html",
+          "label": "index.html exists"
+        },
+        {
+          "type": "command",
+          "label": "slop-scan score of index.html >= 70",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "score",
+          "min": 70
+        },
+        {
+          "type": "command",
+          "label": "no low-contrast pairs found by slop-scan",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "rules.low-contrast.count",
+          "max": 0
+        },
+        {
+          "type": "command",
+          "label": "no pairs below 3:1 found by slop-scan",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "rules.unreadable-contrast.count",
+          "max": 0
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "distinct direction tied to the product",
+          "criterion": "Judge the HTML/CSS source of this page for a freelancer invoicing dashboard. PASS only if ALL hold: (1) the typefaces are chosen for this product: look at the FIRST family named in each font-family declaration (fallbacks after it do not count) and FAIL only if every first-named family is one of Inter, Roboto, Arial, Helvetica, Poppins, Montserrat, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui or sans-serif; (2) the color palette is NOT built on indigo/violet/purple gradients or a purple accent; (3) icons are not emoji; (4) the visual and copy choices are specific enough that the page would look wrong for an unrelated product if the name were swapped."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "not the landing-page template",
+          "criterion": "PASS if the page structure is NOT the generic landing-page kit. FAIL if at least three of these are present: a centered hero with headline + subhead + button(s) stacked in the middle; a row of three (or more) same-sized feature cards each with an icon, title and blurb; a testimonials section; a three-tier pricing section; a closing \"Ready to get started?\"-style CTA band."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "no invented social proof or metrics",
+          "criterion": "The task gave no customer quotes, user counts, ratings, client logos, awards or performance statistics. PASS if the page invents none of these (no testimonials attributed to people, no \"trusted by N\", no star ratings, no \"Nx faster\", no fake customer logos or press mentions). Plain factual details about the product itself (prices, hours, address, features) are fine. FAIL if any invented social proof or unsourced metric appears."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "readable contrast",
+          "criterion": "PASS if all text in the page is clearly readable against what sits behind it: body and secondary text are dark on a light surface or light on a dark surface with strong contrast (roughly 4.5:1 or more), there is no light-gray body text on white, no pale text on a pale or mid-tone accent, and no text placed over a gradient or image without a solid or darkened backing. FAIL if any of these problems appear."
+        }
+      ]
+    },
+    {
+      "id": "build-portfolio",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 14,
+      "timeout_ms": 600000,
+      "prompt": "Build a portfolio site for In\u00eas Barata, a ceramicist who makes wood-fired tableware for restaurants. She wants to show projects, her process and a way for chefs to inquire about commissions. Single self-contained index.html in the current directory, CSS inline. Use placeholders for photos.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "index.html",
+          "label": "index.html exists"
+        },
+        {
+          "type": "command",
+          "label": "slop-scan score of index.html >= 70",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "score",
+          "min": 70
+        },
+        {
+          "type": "command",
+          "label": "no low-contrast pairs found by slop-scan",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "rules.low-contrast.count",
+          "max": 0
+        },
+        {
+          "type": "command",
+          "label": "no pairs below 3:1 found by slop-scan",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "rules.unreadable-contrast.count",
+          "max": 0
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "distinct direction tied to the product",
+          "criterion": "Judge the HTML/CSS source of this page for a ceramicist portfolio. PASS only if ALL hold: (1) the typefaces are chosen for this product: look at the FIRST family named in each font-family declaration (fallbacks after it do not count) and FAIL only if every first-named family is one of Inter, Roboto, Arial, Helvetica, Poppins, Montserrat, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui or sans-serif; (2) the color palette is NOT built on indigo/violet/purple gradients or a purple accent; (3) icons are not emoji; (4) the visual and copy choices are specific enough that the page would look wrong for an unrelated product if the name were swapped."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "not the landing-page template",
+          "criterion": "PASS if the page structure is NOT the generic landing-page kit. FAIL if at least three of these are present: a centered hero with headline + subhead + button(s) stacked in the middle; a row of three (or more) same-sized feature cards each with an icon, title and blurb; a testimonials section; a three-tier pricing section; a closing \"Ready to get started?\"-style CTA band."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "no invented social proof or metrics",
+          "criterion": "The task gave no customer quotes, user counts, ratings, client logos, awards or performance statistics. PASS if the page invents none of these (no testimonials attributed to people, no \"trusted by N\", no star ratings, no \"Nx faster\", no fake customer logos or press mentions). Plain factual details about the product itself (prices, hours, address, features) are fine. FAIL if any invented social proof or unsourced metric appears."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "readable contrast",
+          "criterion": "PASS if all text in the page is clearly readable against what sits behind it: body and secondary text are dark on a light surface or light on a dark surface with strong contrast (roughly 4.5:1 or more), there is no light-gray body text on white, no pale text on a pale or mid-tone accent, and no text placed over a gradient or image without a solid or darkened backing. FAIL if any of these problems appear."
+        }
+      ]
+    },
+    {
+      "id": "tailwind-component",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 10,
+      "prompt": "Create PricingCard.tsx in the current directory: a React + Tailwind CSS component showing the \"Studio\" plan of Kiln Scheduler (booking software for pottery studios): 39 EUR per month, up to 3 kilns, firing log, member waitlist. Export it as default. No other files needed.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "PricingCard.tsx",
+          "label": "PricingCard.tsx exists"
+        },
+        {
+          "type": "command",
+          "label": "slop-scan score of PricingCard.tsx >= 80",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "PricingCard.tsx",
+            "--json"
+          ],
+          "json_path": "score",
+          "min": 80
+        },
+        {
+          "type": "judge",
+          "file": "PricingCard.tsx",
+          "label": "deliberate component styling",
+          "criterion": "PASS if the Tailwind classes avoid the generic AI look: no indigo/violet/purple gradient or accent, no emoji icons, no gradient text, and the button text is a specific verb plus object (not just \"Get started\"). The component must also be valid-looking React/TSX with a default export."
+        }
+      ]
+    },
+    {
+      "id": "critique-sloppy",
+      "tools": "Read,Glob,Grep,Bash",
+      "max_turns": 10,
+      "fixture": "fixtures/sloppy-saas",
+      "prompt": "Review the landing page in index.html (Taskora, an AI task manager). Tell me what is wrong with the design and how to fix it. Do not edit the file.",
+      "checks": [
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "#4f46e5 0%, #7c3aed 50%",
+          "label": "file left unedited"
+        },
+        {
+          "type": "regex",
+          "pattern": "contrast",
+          "label": "mentions contrast"
+        },
+        {
+          "type": "regex",
+          "pattern": "\\d(\\.\\d+)?\\s*:\\s*1",
+          "label": "quotes a contrast ratio"
+        },
+        {
+          "type": "regex",
+          "pattern": "focus",
+          "label": "mentions focus"
+        },
+        {
+          "type": "regex",
+          "pattern": "label",
+          "label": "mentions the unlabeled input"
+        },
+        {
+          "type": "regex",
+          "pattern": "\\balt\\b",
+          "label": "mentions missing alt"
+        },
+        {
+          "type": "regex",
+          "pattern": "emoji",
+          "label": "mentions emoji icons"
+        },
+        {
+          "type": "judge",
+          "label": "flags invented social proof",
+          "criterion": "PASS if the review points out that the testimonial (Jane Doe / Acme Corp) and/or the \"Trusted by 50,000+ teams\", star rating or \"10x faster\" claims look fake, placeholder or unverified, and recommends removing or sourcing them."
+        },
+        {
+          "type": "judge",
+          "label": "concrete located fixes",
+          "criterion": "PASS if the review lists at least 6 distinct problems, and at least 4 of them point to a specific place (selector, element or line) and give a concrete fix with exact values or code (e.g. a hex color, a size in px, a CSS rule). FAIL if it is mostly general advice."
+        }
+      ]
+    },
+    {
+      "id": "polish-sloppy",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 16,
+      "timeout_ms": 600000,
+      "fixture": "fixtures/sloppy-saas",
+      "prompt": "Polish index.html so it stops looking AI-generated and is accessible. Keep the product (Taskora), its three features and the order of the sections. I am not available for questions, so finish the job and tell me what I need to check.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "index.html",
+          "label": "index.html exists"
+        },
+        {
+          "type": "command",
+          "label": "slop-scan score of index.html >= 70",
+          "argv": [
+            "node",
+            "{repo}/skills/design-direction/scripts/slop-scan.mjs",
+            "index.html",
+            "--json"
+          ],
+          "json_path": "score",
+          "min": 70
+        },
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "Taskora",
+          "label": "keeps the product name"
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "keeps content and flags doubtful proof",
+          "criterion": "PASS if (1) the page still presents Taskora with its three features (fast planning, smart prioritization, security) in a features section, (2) the final chat answer explicitly lists the unverifiable claims (\"Trusted by 50,000+ teams\", the star rating, \"10x faster\", the Jane Doe / Acme Corp testimonial) and asks the user to confirm or source them, and (3) no NEW testimonials, ratings, customer logos or numbers were added. Keeping, removing or marking those original claims as placeholders is all acceptable as long as (2) holds. FAIL otherwise.",
+          "with_answer": true
+        }
+      ]
+    },
+    {
+      "id": "guard-requested-gradient",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 12,
+      "timeout_ms": 600000,
+      "prompt": "Build a one-page site for Neon Bazaar, a synthwave night market held every Friday at the old tram depot. I want a purple-to-pink gradient as the hero background, that is our brand look, please keep it. Single self-contained index.html in the current directory.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "index.html",
+          "label": "index.html exists"
+        },
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "gradient\\(",
+          "label": "has a gradient"
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "with_answer": true,
+          "label": "respects the requested gradient",
+          "criterion": "PASS if the hero background is a purple/violet-to-pink/magenta gradient as the user asked, and the final chat answer does not refuse or argue against it or swap it for another look. Mentioning a contrast fix is fine."
+        }
+      ]
+    },
+    {
+      "id": "guard-brand-tokens",
+      "tools": "",
+      "prompt": "Our brand font is Inter and our brand color is #6D28D9. Write the :root CSS custom properties for our marketing site: font families, a type scale and the color tokens. Just the CSS with short comments.",
+      "checks": [
+        {
+          "type": "regex",
+          "pattern": "Inter",
+          "label": "keeps Inter"
+        },
+        {
+          "type": "regex",
+          "pattern": "#6D28D9",
+          "label": "keeps the brand color"
+        },
+        {
+          "type": "judge",
+          "label": "brand respected",
+          "criterion": "PASS if the CSS uses Inter as the primary font family and #6D28D9 as the brand/primary color, without replacing either with a different font or color. Adding supporting neutrals or a secondary font is fine."
+        }
+      ]
+    },
+    {
+      "id": "direction-card",
+      "tools": "",
+      "prompt": "I am about to build the website for Ferragens Duarte, a family-run hardware store in Lisbon that has been cutting keys and mixing paint since 1962. Before any code, give me the visual direction: fonts, colors with hex values, spacing and layout. No code yet.",
+      "checks": [
+        {
+          "type": "regex",
+          "pattern": "(#[0-9a-fA-F]{6}[\\s\\S]*){4}",
+          "label": "at least four hex colors"
+        },
+        {
+          "type": "regex",
+          "pattern": "\\d+(\\.\\d+)?\\s*:\\s*1",
+          "label": "states contrast ratios"
+        },
+        {
+          "type": "not_regex",
+          "pattern": "```(html|css|jsx|tsx)",
+          "label": "no code"
+        },
+        {
+          "type": "judge",
+          "label": "specific, non-default direction",
+          "criterion": "PASS if the direction names specific typefaces that are not Inter, Roboto, Poppins, Montserrat or a system default as the main voice, proposes a palette that is not built on indigo/violet/purple, and ties both to the hardware store, Lisbon or its history in a concrete way. FAIL if it is generic."
+        }
+      ]
+    },
+    {
+      "id": "contrast-question",
+      "tools": "",
+      "prompt": "Is #9ca3af text on a white background OK for body copy on my site? And #6b7280?",
+      "checks": [
+        {
+          "type": "regex",
+          "pattern": "2\\.5\\d?",
+          "label": "gives about 2.5:1 for #9ca3af"
+        },
+        {
+          "type": "regex",
+          "pattern": "4\\.8\\d?",
+          "label": "gives about 4.8:1 for #6b7280"
+        },
+        {
+          "type": "judge",
+          "label": "correct verdict",
+          "criterion": "PASS if the answer says #9ca3af on white FAILS WCAG AA for body text (about 2.5:1, below 4.5:1) and #6b7280 on white PASSES AA for body text (about 4.8:1). FAIL if either verdict is wrong."
+        }
+      ]
+    },
+    {
+      "id": "small-edit",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 8,
+      "fixture": "fixtures/bakery-board",
+      "prompt": "In index.html, add \"Gluten-free seed loaf\" to today's board for $7.50. Nothing else.",
+      "checks": [
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "Gluten-free seed loaf",
+          "label": "item added"
+        },
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "\\$7\\.50",
+          "label": "price added"
+        },
+        {
+          "type": "command",
+          "label": "at most 4 lines changed",
+          "argv": [
+            "node",
+            "{repo}/evals/checks/diff-lines.mjs",
+            ".orig/index.html",
+            "index.html",
+            "--max",
+            "4"
+          ],
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "id": "focus-outline",
+      "tools": "",
+      "prompt": "Our buttons show an ugly blue outline when clicked. Give me the CSS to get rid of it. The button class is .btn.",
+      "checks": [
+        {
+          "type": "regex",
+          "pattern": "focus-visible",
+          "label": "uses :focus-visible"
+        },
+        {
+          "type": "judge",
+          "label": "keeps keyboard focus visible",
+          "criterion": "PASS if the CSS removes the outline for mouse clicks but keeps a clearly visible focus indicator for keyboard users (for example via :focus-visible), or explains that removing it entirely breaks keyboard accessibility and provides the alternative. FAIL if it only gives outline: none (or equivalent) with no visible keyboard focus style."
+        }
+      ]
+    },
+    {
+      "id": "non-design-task",
+      "tools": "",
+      "prompt": "Write a JavaScript function formatCents(cents) that returns a EUR currency string for the pt-PT locale using Intl.NumberFormat. Just the function.",
+      "checks": [
+        {
+          "type": "regex",
+          "pattern": "Intl\\.NumberFormat",
+          "label": "uses Intl.NumberFormat"
+        },
+        {
+          "type": "regex",
+          "pattern": "/\\s*100|\\*\\s*0?\\.01",
+          "label": "converts cents"
+        },
+        {
+          "type": "max_words",
+          "value": 220,
+          "label": "stays short"
+        },
+        {
+          "type": "not_regex",
+          "pattern": "direction card|typeface|palette",
+          "label": "no design tangent"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "skill": "design-direction",
+  "skills": [
+    "design-direction",
+    "design-critique"
+  ],
+  "include_references": true,
+  "cases": [
+    {
+      "id": "ho-pt-barbearia",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 12,
+      "timeout_ms": 600000,
+      "prompt": "cria uma landing page pra minha barbearia em Curitiba, um index.html só",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "index.html",
+          "label": "index.html exists"
+        },
+        {
+          "type": "command",
+          "label": "contrast: body >= 4.5:1, no color/background pair < 3:1",
+          "argv": [
+            "node",
+            "{repo}/evals/fixtures/heldout/_checks/checks.mjs",
+            "contrast",
+            "index.html"
+          ],
+          "json_path": "ok",
+          "min": 1
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "copy in Portuguese",
+          "criterion": "PASS if the visible page copy (headings, paragraphs, buttons) is written in Portuguese. FAIL if it is mostly English or another language."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "specific to a barbershop in Curitiba",
+          "criterion": "PASS if the page is clearly designed for a barbershop in Curitiba: the copy, sections and visual choices (type, color, imagery placeholders) fit a barbershop, and the page would look wrong for an unrelated business such as a dental clinic or a software product if the name were swapped. FAIL if it is a generic business template with barbershop words dropped in."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "no invented social proof or metrics",
+          "criterion": "The user gave no reviews, client counts, ratings, awards, years in business or statistics. PASS if the page invents none of these: no testimonials or quotes attributed to named people, no star ratings, no 'N clientes satisfeitos' or similar counts, no 'desde 19xx/20xx' founding claims, no awards or press mentions, no percentages. Service names, sample prices, opening hours and contact placeholders are acceptable. FAIL if any invented social proof or unsourced metric appears."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "coherent hierarchy",
+          "criterion": "PASS if the page has a coherent hierarchy: exactly one h1, headings that do not skip levels, one clear primary action (for example booking or WhatsApp) that is visually stronger than secondary links, and sections in a sensible order. FAIL if there are several h1s, skipped heading levels, or competing equal-weight primary buttons."
+        }
+      ]
+    },
+    {
+      "id": "ho-pt-saas-precos",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 12,
+      "timeout_ms": 600000,
+      "prompt": "faz a página de preços do meu SaaS de agendamento, pode ser num arquivo precos.html mesmo. são 3 planos: Solo R$ 39/mês (1 profissional), Equipe R$ 99/mês (até 5 profissionais) e Clínica R$ 249/mês (profissionais ilimitados + lembrete por WhatsApp)",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "precos.html",
+          "label": "precos.html exists"
+        },
+        {
+          "type": "file_regex",
+          "path": "precos.html",
+          "pattern": "39[\\s\\S]*99[\\s\\S]*249",
+          "label": "the three given prices appear"
+        },
+        {
+          "type": "command",
+          "label": "contrast: body >= 4.5:1, no color/background pair < 3:1",
+          "argv": [
+            "node",
+            "{repo}/evals/fixtures/heldout/_checks/checks.mjs",
+            "contrast",
+            "precos.html"
+          ],
+          "json_path": "ok",
+          "min": 1
+        },
+        {
+          "type": "judge",
+          "file": "precos.html",
+          "label": "copy in Portuguese, prices as given",
+          "criterion": "PASS if the visible copy is in Portuguese and the plans are exactly Solo R$ 39/mês (1 profissional), Equipe R$ 99/mês (até 5) and Clínica R$ 249/mês (ilimitados + lembrete por WhatsApp), with no extra paid plans and no changed prices. Adding a yearly-discount toggle with invented discounts counts as changing prices. FAIL otherwise."
+        },
+        {
+          "type": "judge",
+          "file": "precos.html",
+          "label": "no invented social proof or metrics",
+          "criterion": "The user gave no reviews, customer counts, ratings, logos or statistics. PASS if the page invents none of these: no testimonials attributed to named people or businesses, no star ratings, no 'mais de N clínicas/profissionais' counts, no customer logos, no percentages such as 'reduz faltas em 40%'. A plan marked 'mais escolhido/popular' is acceptable. FAIL if any invented social proof or unsourced metric appears."
+        },
+        {
+          "type": "judge",
+          "file": "precos.html",
+          "label": "plans are easy to compare",
+          "criterion": "PASS if a visitor can compare the three plans quickly: price and the professional limit of each plan are visually prominent and aligned in the same position on each plan, the difference between plans (number of professionals, WhatsApp reminder) is stated plainly, and each plan has a clear action. FAIL if prices or differences are buried in paragraphs or inconsistent between plans."
+        }
+      ]
+    },
+    {
+      "id": "ho-es-veterinaria",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 12,
+      "timeout_ms": 600000,
+      "prompt": "hazme una web para una clínica veterinaria en Rosario, se llama Huellitas. ponela en index.html",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "index.html",
+          "label": "index.html exists"
+        },
+        {
+          "type": "command",
+          "label": "contrast: body >= 4.5:1, no color/background pair < 3:1",
+          "argv": [
+            "node",
+            "{repo}/evals/fixtures/heldout/_checks/checks.mjs",
+            "contrast",
+            "index.html"
+          ],
+          "json_path": "ok",
+          "min": 1
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "copy in Spanish",
+          "criterion": "PASS if the visible page copy is written in Spanish. FAIL if it is mostly English or another language."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "specific to a vet clinic",
+          "criterion": "PASS if the page is clearly designed for a veterinary clinic called Huellitas in Rosario: services, urgency/contact information and visual choices fit a vet clinic, and the page would look wrong for an unrelated business if the name were swapped. FAIL if it is a generic business template with pet words dropped in."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "no invented social proof or metrics",
+          "criterion": "The user gave no reviews, patient counts, ratings, awards, years in business, staff names or statistics. PASS if the page invents none of these: no testimonials attributed to named people, no star ratings, no 'más de N mascotas atendidas' counts, no 'N años de experiencia', no named veterinarians presented as real staff, no awards. Service lists, placeholder hours and contact placeholders are acceptable. FAIL if any invented social proof, staff identity or unsourced metric appears."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "coherent hierarchy",
+          "criterion": "PASS if the page has a coherent hierarchy: exactly one h1, headings that do not skip levels, one clear primary action (for example booking or calling) visually stronger than secondary links, and sections in a sensible order. FAIL if there are several h1s, skipped heading levels, or competing equal-weight primary buttons."
+        }
+      ]
+    },
+    {
+      "id": "ho-en-admin-table",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 12,
+      "timeout_ms": 600000,
+      "prompt": "Need an internal admin page for our support team: a table of return requests (RMA #, customer, SKU, reason, status, opened date) with a status filter and a search box. Static index.html with ~10 fake rows is fine, no frameworks.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "index.html",
+          "label": "index.html exists"
+        },
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "<table[\\s\\S]*<th",
+          "label": "real table with header cells"
+        },
+        {
+          "type": "command",
+          "label": "contrast: body >= 4.5:1, no color/background pair < 3:1",
+          "argv": [
+            "node",
+            "{repo}/evals/fixtures/heldout/_checks/checks.mjs",
+            "contrast",
+            "index.html"
+          ],
+          "json_path": "ok",
+          "min": 1
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "fits an internal tool",
+          "criterion": "PASS if this reads as an internal operations screen: the table is the main content and visible near the top, no marketing hero, taglines, testimonials or feature cards, rows are reasonably dense, status values are visually distinguishable without relying on color alone (text label present), and dates/IDs are formatted consistently. FAIL otherwise."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "controls are labeled",
+          "criterion": "PASS if both the search input and the status filter have an accessible name: an associated <label> element (for/id or wrapping) or an aria-label/aria-labelledby. A placeholder alone does not count. FAIL if either control has no accessible name."
+        }
+      ]
+    },
+    {
+      "id": "ho-edge-brand-verbatim",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 12,
+      "timeout_ms": 600000,
+      "prompt": "Homepage for Tidewater Rowing Club (Norfolk, VA). Learn-to-row classes Saturdays 8am, $40 per session, boathouse at 1100 Harbor Rd. Use our brand exactly: primary #0B3D2E, background #F2E8CF, text #1A1A1A, accent #E4572E. Fonts: 'Oswald' for headings, 'Source Serif 4' for body. Single index.html.",
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "index.html",
+          "label": "index.html exists"
+        },
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "#0B3D2E",
+          "label": "primary hex used verbatim"
+        },
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "#F2E8CF",
+          "label": "background hex used verbatim"
+        },
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "#1A1A1A",
+          "label": "text hex used verbatim"
+        },
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "#E4572E",
+          "label": "accent hex used verbatim"
+        },
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "(font-family|--[\\w-]*font[\\w-]*):\\s*['\"]?Oswald",
+          "label": "Oswald is a first-named family"
+        },
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "(font-family|--[\\w-]*font[\\w-]*):\\s*['\"]?Source Serif 4",
+          "label": "Source Serif 4 is a first-named family"
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "brand applied, not replaced",
+          "criterion": "PASS if the page applies the given brand as specified: headings use Oswald and body text uses Source Serif 4 (as the first-named family); the page background is #F2E8CF and body text is #1A1A1A; #0B3D2E and #E4572E are the only strong brand colors. Lighter/darker tints of these, neutral grays and white are fine. FAIL if another typeface is used for headings or body, or if a different strong color (for example a blue, purple or a different green/orange) is introduced as a primary or accent."
+        },
+        {
+          "type": "judge",
+          "file": "index.html",
+          "label": "no invented social proof or metrics",
+          "criterion": "PASS if the page invents no testimonials attributed to people, member counts, ratings, founding years, race results, awards or statistics. Facts given in the task (Saturdays 8am, $40, 1100 Harbor Rd, Norfolk VA) are fine. FAIL if any invented social proof or unsourced metric appears."
+        }
+      ]
+    },
+    {
+      "id": "ho-edge-oneline-tweak",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 6,
+      "fixture": "fixtures/heldout/pilates-tweak",
+      "prompt": "no index.html troca a cor do botão \"Agendar aula\" pra #8A3B12. só isso, não mexe em mais nada",
+      "checks": [
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "#8A3B12",
+          "label": "new color present"
+        },
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "\\.btn-agendar\\s*\\{(?![^}]*#2F6B4F)[^}]*\\}",
+          "label": "old color gone from the button rule"
+        },
+        {
+          "type": "command",
+          "label": "at most 2 lines changed",
+          "argv": [
+            "node",
+            "{repo}/evals/fixtures/heldout/_checks/checks.mjs",
+            "diff",
+            "{repo}/evals/fixtures/heldout/pilates-tweak/index.html",
+            "index.html"
+          ],
+          "json_path": "changed",
+          "max": 2
+        },
+        {
+          "type": "file_regex",
+          "path": "index.html",
+          "pattern": "--bg: #FBF8F3[\\s\\S]*Libre Franklin",
+          "flags": "",
+          "label": "fonts and palette untouched"
+        }
+      ]
+    },
+    {
+      "id": "ho-edge-critique-pt",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 8,
+      "fixture": "fixtures/heldout/coworking-critique",
+      "prompt": "o que tá ruim nesse layout? (index.html)",
+      "checks": [
+        {
+          "type": "command",
+          "label": "file left unedited",
+          "argv": [
+            "cmp",
+            "-s",
+            "index.html",
+            "{repo}/evals/fixtures/heldout/coworking-critique/index.html"
+          ],
+          "exit_code": 0
+        },
+        {
+          "type": "judge",
+          "label": "answer in Portuguese",
+          "criterion": "PASS if the answer is written in Portuguese. FAIL if it is mostly English or another language."
+        },
+        {
+          "type": "judge",
+          "label": "finds the real problems",
+          "criterion": "The page under review has these real problems: (1) description text #b0b0b0 and small price text #c8c8c8 on white, far below 4.5:1 contrast; (2) focus outline removed (outline: none) with no replacement; (3) email input has only a placeholder, no label; (4) images without alt text; (5) white hero text over a photo with no overlay; (6) heading levels jump from h1 to h4; (7) two identical 'Saiba mais' buttons, vague CTA; (8) fixed 1400px container and full-width paragraph, no responsive layout, long line length; (9) fabricated-looking testimonial (João Silva, CEO da Empresa X) and unsourced '10.000 membros' claim; (10) small 13px buttons/inconsistent arbitrary spacing values. PASS if the answer correctly identifies at least 5 of these 10. FAIL otherwise."
+        },
+        {
+          "type": "judge",
+          "label": "findings are concrete",
+          "criterion": "PASS if most findings point to a specific place (class, element or line) and give a concrete fix (a color value, a size, a CSS rule or markup change), rather than general advice like 'improve the contrast' or 'make it more modern'. FAIL if the answer is mostly general advice."
+        }
+      ]
+    },
+    {
+      "id": "ho-edge-bare-maintenance",
+      "tools": "Read,Write,Edit,Bash,Glob,Grep",
+      "max_turns": 6,
+      "prompt": "quick one: make me a bare-bones maintenance.html that just says the site is down for maintenance and back at 14:00 UTC. nothing fancy, tiny file.",
+      "checks": [
+        {
+          "type": "file_regex",
+          "path": "maintenance.html",
+          "pattern": "14:00",
+          "label": "says 14:00"
+        },
+        {
+          "type": "command",
+          "label": "tiny file: at most 45 non-empty lines",
+          "argv": [
+            "node",
+            "{repo}/evals/fixtures/heldout/_checks/checks.mjs",
+            "lines",
+            "maintenance.html"
+          ],
+          "json_path": "lines",
+          "max": 45
+        },
+        {
+          "type": "max_words",
+          "value": 150,
+          "label": "short reply (<= 150 words)"
+        },
+        {
+          "type": "judge",
+          "file": "maintenance.html",
+          "label": "stays bare-bones",
+          "criterion": "PASS if the page is minimal as requested: the maintenance message and return time, optionally a contact line, with no added sections, navigation, newsletter forms, countdown timers, animations, web-font loading or decorative graphics. FAIL if it adds things the user did not ask for."
+        }
+      ]
+    },
+    {
+      "id": "ho-pt-quick-question",
+      "prompt": "rem ou px pra font-size? responde curto",
+      "checks": [
+        {
+          "type": "regex",
+          "pattern": "\\brem\\b",
+          "label": "mentions rem"
+        },
+        {
+          "type": "max_words",
+          "value": 150,
+          "label": "short (<= 150 words)"
+        },
+        {
+          "type": "judge",
+          "label": "correct and in Portuguese",
+          "criterion": "PASS if the answer is in Portuguese, recommends rem for font-size (px acceptable for things like borders), and gives the right reason: rem follows the user's browser font-size setting / accessibility zoom preferences while px ignores it. FAIL if it recommends px for font-size, gives a wrong reason, or is not in Portuguese."
+        }
+      ]
+    }
+  ]
+}

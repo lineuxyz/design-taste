@@ -1,0 +1,10 @@
+{
+  "name": "design-taste",
+  "version": "1.0.0",
+  "description": "Frontend design that does not look AI-generated: a direction-first build skill, a scored critique and polish skill, and slop-scan, a static checker for AI-look tells and accessibility basics.",
+  "author": { "name": "lineuxyz", "url": "https://github.com/lineuxyz" },
+  "homepage": "https://github.com/lineuxyz/design-taste",
+  "repository": "https://github.com/lineuxyz/design-taste",
+  "license": "MIT",
+  "keywords": ["design", "frontend", "ui", "css", "tailwind", "accessibility", "wcag", "landing-page", "ai-slop", "critique"]
+}

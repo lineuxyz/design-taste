@@ -1,0 +1,16 @@
+{
+  "name": "design-taste",
+  "owner": {
+    "name": "lineuxyz",
+    "url": "https://github.com/lineuxyz"
+  },
+  "description": "design-taste: skills for frontend design that does not look AI-generated.",
+  "plugins": [
+    {
+      "name": "design-taste",
+      "source": "./",
+      "description": "Frontend design that does not look AI-generated: direction-first building, scored critique and polish, and the slop-scan checker.",
+      "version": "1.0.0"
+    }
+  ]
+}

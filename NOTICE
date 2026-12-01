@@ -1,0 +1,28 @@
+design-taste
+Copyright (c) 2026 lineuxyz. Licensed under the MIT License (see LICENSE).
+
+This project adapts ideas and structure, rewritten in its own words, from the following
+Apache License 2.0 works. No source code or verbatim text was copied from them.
+
+1. impeccable, https://github.com/pbakaus/impeccable (Apache-2.0)
+   Adapted: surface modes that scale design ambition (persuade, operate, read, experience;
+   renamed here Persuade, Operate, Read, Showcase); "the explicit brief wins"; polish preserves
+   the existing identity; P0-P3 severities in critiques; the idea of a static design detector
+   with inline waivers and exit codes (slop-scan is an independent implementation).
+   Used in: skills/design-direction/SKILL.md, skills/design-critique/SKILL.md,
+   skills/design-critique/references/rubric.md, skills/design-direction/scripts/.
+
+2. anthropics/skills, skills/frontend-design, https://github.com/anthropics/skills
+   (Apache-2.0, per skills/frontend-design/LICENSE.txt)
+   Adapted: planning a compact token system and reviewing it against the brief before building;
+   the list of "over-corrected" generated looks; spending boldness in one place.
+   Used in: skills/design-direction/SKILL.md, skills/design-direction/references/ai-tells.md.
+
+Other third-party material (not Apache-2.0):
+- unslop by Damir Sokolovsky, https://github.com/heydamir/unslop, CC BY 4.0. Its "signs of
+  slop" catalog is adapted, rewritten and extended in
+  skills/design-direction/references/ai-tells.md.
+- Tailwind CSS default palette values, https://github.com/tailwindlabs/tailwindcss, MIT,
+  Copyright (c) Tailwind Labs, Inc., in skills/design-direction/scripts/lib/tailwind-palette.mjs.
+
+A copy of the Apache License 2.0 is available at https://www.apache.org/licenses/LICENSE-2.0

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="t d">
+  <title id="t">design-taste</title>
+  <desc id="d">The pack name set large, a short subtitle, and a type scale of the letters Aa in five sizes with one swatch in the accent color.</desc>
+  <rect width="1280" height="320" fill="#eceeea"/>
+  <g fill="#141a17" font-family="ui-serif, Georgia, 'Times New Roman', serif">
+    <text x="72" y="168" font-size="96" letter-spacing="-2">design-taste</text>
+  </g>
+  <g fill="#141a17" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="76" y="222" font-size="24">Decisions instead of defaults for frontend work.</text>
+    <text x="76" y="256" font-size="18" fill="#4d5752">direction  /  critique  /  slop-scan</text>
+  </g>
+  <g fill="#141a17" font-family="ui-serif, Georgia, 'Times New Roman', serif">
+    <text x="840" y="132" font-size="72">Aa</text>
+    <text x="960" y="132" font-size="54">Aa</text>
+    <text x="1050" y="132" font-size="40">Aa</text>
+    <text x="1118" y="132" font-size="30">Aa</text>
+    <text x="1170" y="132" font-size="22">Aa</text>
+  </g>
+  <g>
+    <rect x="842" y="176" width="56" height="56" fill="#141a17"/>
+    <rect x="906" y="176" width="56" height="56" fill="#4d5752"/>
+    <rect x="970" y="176" width="56" height="56" fill="#a3aca7"/>
+    <rect x="1034" y="176" width="56" height="56" fill="#d6dbd6"/>
+    <rect x="1098" y="176" width="56" height="56" fill="#2f5bd3"/>
+  </g>
+  <text x="842" y="262" font-size="16" fill="#4d5752" font-family="ui-monospace, Menlo, Consolas, monospace">ink on stone 15.1:1</text>
+</svg>

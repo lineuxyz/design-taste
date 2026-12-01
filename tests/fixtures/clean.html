@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hollis Street Bakehouse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --flour: #f6f1e7; --crust: #2b1d12; --rye: #5c4632; --oven: #b4441f; --oven-ink: #ffffff;
+      --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 40px; --space-6: 64px;
+      --font-display: 'Fraunces', Georgia, serif; --font-body: 'Work Sans', system-ui, sans-serif;
+    }
+    body { margin: 0; background: var(--flour); color: var(--crust); font: 400 1.0625rem/1.6 var(--font-body); }
+    h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.02; max-width: 14ch; }
+    .intro { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--space-5); padding: var(--space-6) var(--space-4); }
+    .note { color: var(--rye); max-width: 60ch; }
+    .order { background: var(--oven); color: var(--oven-ink); padding: 14px 22px; border-radius: 6px; text-decoration: none; display: inline-block; min-height: 44px; }
+    .order:focus-visible { outline: 3px solid var(--crust); outline-offset: 3px; }
+    .board { border-top: 1px solid #d9cdb8; }
+    .board li { display: flex; justify-content: space-between; padding: var(--space-3) 0; border-bottom: 1px solid #d9cdb8; }
+    .price { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: no-preference) {
+      .order { transition: background-color 120ms ease-out; }
+    }
+  </style>
+</head>
+<body>
+  <header class="intro">
+    <div>
+      <h1>Sourdough out of the oven at 7, gone by noon</h1>
+      <p class="note">We bake six loaves and four pastries a day on Hollis Street, from flour milled 40 miles away. Order by 9 pm for pickup the next morning.</p>
+      <a class="order" href="#order">Order for tomorrow</a>
+    </div>
+    <img src="crumb.jpg" alt="Cross-section of a dark-crusted country loaf with an open crumb">
+  </header>
+  <main>
+    <section aria-labelledby="board">
+      <h2 id="board">Today's board</h2>
+      <ul class="board">
+        <li><span>Country loaf, 900 g</span><span class="price">$9.00</span></li>
+        <li><span>Rye with caraway</span><span class="price">$8.50</span></li>
+        <li><span>Cardamom bun</span><span class="price">$4.25</span></li>
+      </ul>
+    </section>
+    <section id="order">
+      <h2>Pickup order</h2>
+      <form>
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name">
+        <label for="loaves">Loaves</label>
+        <select id="loaves" name="loaves"><option>1</option><option>2</option></select>
+        <button class="order" type="submit">Reserve loaves</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

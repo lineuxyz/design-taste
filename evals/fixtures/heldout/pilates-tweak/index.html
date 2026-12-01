@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Ipê Pilates</title>
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --ink: #23201C;
+      --muted: #5E574E;
+      --line: #E3DCD0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Libre Franklin", Georgia, serif; line-height: 1.6; }
+    header, main, footer { max-width: 960px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 2.4rem; line-height: 1.1; margin: 32px 0 12px; }
+    h2 { font-size: 1.4rem; margin: 40px 0 12px; }
+    p { max-width: 62ch; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    .btn-agendar { display: inline-block; padding: 12px 20px; border-radius: 6px; background: #2F6B4F; color: #FFFFFF; text-decoration: none; font-weight: 600; }
+    .btn-agendar:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    footer { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Studio Ipê Pilates</strong>
+  </header>
+  <main>
+    <h1>Pilates em turmas de até 4 pessoas, no Bom Fim</h1>
+    <p>Aulas com aparelhos, 50 minutos, acompanhamento de fisioterapeuta. Rua Fernandes Vieira, 410, Porto Alegre.</p>
+    <a class="btn-agendar" href="#horarios">Agendar aula</a>
+
+    <h2 id="horarios">Horários</h2>
+    <table>
+      <thead><tr><th>Dia</th><th>Manhã</th><th>Noite</th></tr></thead>
+      <tbody>
+        <tr><td>Segunda e quarta</td><td>7h, 8h</td><td>18h, 19h</td></tr>
+        <tr><td>Terça e quinta</td><td>7h, 9h</td><td>18h, 20h</td></tr>
+        <tr><td>Sábado</td><td>9h, 10h</td><td></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Planos</h2>
+    <p>2x por semana: R$ 340/mês. 3x por semana: R$ 460/mês. Aula avulsa: R$ 75.</p>
+  </main>
+  <footer>
+    <p>(51) 3000-0000 · seg a sáb</p>
+  </footer>
+</body>
+</html>
